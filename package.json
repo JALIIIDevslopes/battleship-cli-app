@@ -1,0 +1,10 @@
+{
+  "type":"module",
+ "main": "game.js",
+  "dependencies": {
+    "readline-sync": "^1.4.10"
+  },
+  "scripts": {
+  "start-game": "node game.js"
+}
+}
