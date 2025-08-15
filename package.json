@@ -6,5 +6,15 @@
   },
   "scripts": {
   "start-game": "node game.js"
-}
+},
+"pkg": {
+    "targets": [
+      "node14",
+      "node16",
+      "node18",
+      "node20",
+      "node22"
+    ]
+  }
+
 }

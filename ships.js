@@ -1,10 +1,12 @@
 export class Ship {
-  constructor(size, icon, x, y, direction) {
+  constructor(size, icon, x, y, direction, name) {
     this.size = size;
     this.icon = icon;
     this.direction = direction;
     this.x = x;
     this.y = y;
+    this.damage=0;
+    this.name=name;
   }
 
   changeLocation(newX, newY) {
@@ -14,16 +16,46 @@ export class Ship {
   changeDirection(newDirection) {
     this.direction = newDirection;
   }
+   
+  Hit() {
+    this.damage++;
+  }
+
+  isSunk() {
+    return (this.damage==this.size)
+  }
+
 }
 
-export class BigShip extends Ship {
+export class Carrier extends Ship {
   constructor(x, y, direction) {
-    super(3, "🔵", x, y, direction);
+    super(5, "🔵", x, y, direction,"carrier");
   }
 }
 
-export class SmallShip extends Ship {
+export class BattleShip extends Ship {
   constructor(x, y, direction) {
-    super(2, "🟠", x, y, direction);
+    super(4, "🟣", x, y, direction,"battleship");
+  }
+}
+
+
+
+export class  Destroyer extends Ship {
+  constructor(x, y, direction) {
+    super(3, "🟢", x, y, direction,"destroyer");
+  }
+}
+
+export class  Submarine extends Ship {
+  constructor(x, y, direction) {
+    super(3, "🟡", x, y, direction,"submarine");
+  }
+}
+
+
+export class PatrolBoat extends Ship {
+  constructor(x, y, direction) {
+    super(2, "🟠", x, y, direction, "patrolboat");
   }
 }
